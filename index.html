@@ -3,59 +3,74 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Mark Lloyd Arroyo — Graphic Designer Portfolio</title>
-<meta name="description" content="Portfolio of Mark Lloyd Arroyo, digital designer, poster maker and graphic designer from Dasmariñas, Cavite, Philippines.">
+<title>Mark Lloyd Arroyo — Posters that sell, designs that stick</title>
+<meta name="description" content="Portfolio of Mark Lloyd Arroyo, digital designer and poster maker from Dasmariñas, Cavite, Philippines.">
 <meta property="og:title" content="Mark Lloyd Arroyo — Graphic Designer">
-<meta property="og:description" content="Simple, beautiful and intuitive designs for social media posts, posters and logos.">
 <meta property="og:image" content="https://marksueportfolio.wordpress.com/wp-content/uploads/2024/07/5r-3.jpg">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🎨%3C/text%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
-<script>try{var t=localStorage.getItem("theme")||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark");document.documentElement.dataset.theme=t}catch(e){document.documentElement.dataset.theme="dark"}</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23e10a1f'/%3E%3Ctext x='50' y='68' font-size='52' font-family='Arial Black' text-anchor='middle' fill='white'%3EM.%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
 </head>
-<body>
-<a class="skip" href="#work">Skip to work</a>
+<body class="lock">
+<div id="wp"></div>
+<div id="ld"><div class="logo disp">MA<i>.</i></div><div class="n disp" id="ln">0</div></div>
+
 <header class="bar">
-  <a class="brand" href="#top">Mark Lloyd <span>Arroyo</span></a>
-  <nav aria-label="Social links">
-    <a href="https://www.instagram.com/marksuuee/" target="_blank" rel="noopener">Instagram</a>
-    <a href="https://www.facebook.com/marklloydarroyo" target="_blank" rel="noopener">Facebook</a>
-    <button id="theme" aria-label="Toggle light and dark theme"></button>
-  </nav>
+  <a class="brand disp" href="#top">MA<i>.</i></a>
+  <nav><a href="#process">Process</a><a href="#work">Work</a><a href="#card">Me</a><a class="btn sm" href="mailto:mlloyd.arroyo@gmail.com">Work with me</a></nav>
 </header>
+
 <main id="top">
   <section class="hero">
-  <div class="hero-copy">
-    <p class="eyebrow">Digital · Poster · Graphic Designer</p>
-    <h1>Simple, beautiful designs that <em>say it clearly.</em></h1>
-    <p class="sub">Social media posts, posters and logos made with a personal touch. Based in Dasmariñas, Cavite, Philippines.</p>
-    <div class="cta">
-      <a class="btn" href="#work">View my work</a>
-      <a class="btn ghost" href="mailto:mlloyd.arroyo@gmail.com">Get in touch</a>
+    <div class="hero-copy">
+      <p class="tag">Digital · Poster · Graphic Designer</p>
+      <h1 class="disp" data-split>Posters that <em>stop</em> the scroll.</h1>
+      <p class="sub">Simple, bold and intuitive designs for social media, posters and logos. Based in Dasmariñas, Cavite, Philippines.</p>
+      <div class="cta"><a class="btn" href="#work">See the work</a><a class="btn ghost" href="#card">Meet Mark</a></div>
     </div>
+    <figure class="arch" id="arch"><img src="profile.jpg" alt="Portrait of Mark Lloyd Arroyo" fetchpriority="high" onerror="this.parentNode.classList.add('noimg')"><span class="ini disp">MA.</span></figure>
+  </section>
+  <div class="marq" aria-hidden="true"><div><span>Posters ✦ Logos ✦ Social media ✦ Branding ✦ Layouts ✦ </span><span>Posters ✦ Logos ✦ Social media ✦ Branding ✦ Layouts ✦ </span></div></div>
+
+  <section class="process" id="process" aria-label="My design process">
+    <p class="tag light">How I work</p>
+    <div class="lines">
+      <h2 class="st disp">The idea.</h2><h2 class="st disp">The layout.</h2><h2 class="st disp">The colors.</h2><h2 class="st disp">The message.</h2><h2 class="st disp">The impact.</h2>
     </div>
-  <figure class="portrait" id="portrait">
-    <img src="profile.jpg" alt="Portrait of Mark Lloyd Arroyo" width="640" height="800" fetchpriority="high" onerror="this.parentNode.classList.add('noimg')">
-    <span class="initials" aria-hidden="true">MA</span>
-  </figure>
-</section>
-  <section id="work" aria-label="Portfolio gallery">
-    <div class="toolbar">
-      <div class="chips" id="chips" role="group" aria-label="Filter works"></div>
-      <p id="count" aria-live="polite"></p>
-    </div>
+    <div class="ctr disp"><b id="pc">01</b><span>/ 05</span></div>
+  </section>
+
+  <section class="work" id="work" aria-label="Portfolio gallery">
+    <div class="wh"><h2 class="disp">Selected <em>work</em></h2><p id="count" aria-live="polite"></p></div>
+    <div class="chips" id="chips" role="group" aria-label="Filter works"></div>
     <div class="grid" id="grid"></div>
   </section>
+
+  <section class="cardsec" id="card" aria-label="About Mark">
+    <div class="cs-text"><p class="tag light">The person behind it</p><h2 class="disp">Drag me. <br>Throw me. <em>Flip me.</em></h2><p>Every design starts with a simple question: what should people feel in two seconds? That's the job.</p></div>
+    <div class="bstage" id="bs">
+      <svg id="lan" aria-hidden="true"><line id="ln1" stroke="#0c0c0c" stroke-width="16" stroke-linecap="round"/><line id="ln2" stroke="#fff" stroke-width="2" stroke-dasharray="4 8" stroke-linecap="round"/></svg>
+      <div class="badge" id="bd" aria-label="Mark's ID card. Drag, or tap to flip.">
+        <div class="in" id="bin">
+          <div class="face front"><i class="hole"></i><div class="ph" id="ph"><img src="profile.jpg" alt="Mark Lloyd Arroyo" onerror="this.parentNode.classList.add('noimg')"><span class="ini disp">MA.</span></div><strong class="disp">Mark Lloyd Arroyo</strong><small>Graphic designer · Poster maker</small><div class="bar-code"></div></div>
+          <div class="face back"><i class="hole"></i><span class="disp">MA.</span><a href="mailto:mlloyd.arroyo@gmail.com">mlloyd.arroyo@gmail.com</a><a href="https://www.instagram.com/marksuuee/" target="_blank" rel="noopener">Instagram</a><a href="https://www.facebook.com/marklloydarroyo" target="_blank" rel="noopener">Facebook</a><small>Dasmariñas, Cavite, PH</small></div>
+        </div>
+      </div>
+      <p class="hint">drag · throw · tap to flip</p>
+    </div>
+  </section>
+
+  <section class="end" id="contact"><p class="tag light">Got a project?</p><h2 class="disp">Seen enough? <em>Let's make yours.</em></h2><a class="big" href="mailto:mlloyd.arroyo@gmail.com">mlloyd.arroyo@gmail.com</a>
+    <div class="soc"><a href="https://www.instagram.com/marksuuee/" target="_blank" rel="noopener">Instagram</a><a href="https://www.facebook.com/marklloydarroyo" target="_blank" rel="noopener">Facebook</a></div></section>
 </main>
 <footer>© <span id="year"></span> Mark Lloyd Arroyo · All designs are my own.</footer>
+<a class="pill" href="mailto:mlloyd.arroyo@gmail.com"><i></i> Open for projects</a>
 
 <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Image viewer" hidden>
   <div class="lb-top"><div><strong id="cap"></strong><span id="cnt"></span></div><div><a id="orig" target="_blank" rel="noopener">Open original ↗</a><button id="x" aria-label="Close">✕</button></div></div>
   <div class="stage" id="stage"><img id="img" alt="" draggable="false"></div>
-  <button class="nav prev" id="prev" aria-label="Previous">‹</button>
-  <button class="nav next" id="next" aria-label="Next">›</button>
+  <button class="nav prev" id="prev" aria-label="Previous">‹</button><button class="nav next" id="next" aria-label="Next">›</button>
   <div class="tools"><button id="zo" aria-label="Zoom out">−</button><span id="zl">100%</span><button id="zi" aria-label="Zoom in">+</button><button id="zr" aria-label="Reset zoom">Fit</button></div>
 </div>
 <script src="script.js"></script>

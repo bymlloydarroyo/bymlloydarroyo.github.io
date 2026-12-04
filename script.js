@@ -7,8 +7,6 @@ const $=id=>document.getElementById(id);
 const grid=$("grid"),chips=$("chips"),root=document.documentElement;
 let view=ALL,io;
 // theme
-const tb=$("theme"),setT=t=>{root.dataset.theme=t;tb.textContent=t==="dark"?"☀":"☾";try{localStorage.setItem("theme",t)}catch(e){}};
-setT(root.dataset.theme);tb.onclick=()=>setT(root.dataset.theme==="dark"?"light":"dark");
 $("year").textContent=new Date().getFullYear();
 // gallery
 function render(cat){
@@ -56,3 +54,52 @@ st.addEventListener("pointerup",e=>{
 let swx=0;st.addEventListener("touchstart",e=>{swx=e.touches[0].clientX},{passive:true});
 st.addEventListener("touchend",e=>{const d=e.changedTouches[0].clientX-swx;if(z===1&&Math.abs(d)>70)show(idx+(d<0?1:-1))},{passive:true});
 addEventListener("keydown",e=>{if(lb.hidden)return;({Escape:close,ArrowLeft:()=>show(idx-1),ArrowRight:()=>show(idx+1),"+":()=>setZ(z*1.4),"=":()=>setZ(z*1.4),"-":()=>setZ(z/1.4),0:()=>setZ(1)})[e.key]?.()});
+
+// ---- bold concept interactions ----
+const rm=matchMedia("(prefers-reduced-motion: reduce)").matches;
+function split(n,c){[...n.childNodes].forEach(k=>{if(k.nodeType===3){const f=document.createDocumentFragment();k.textContent.split(/(\s+)/).forEach(t=>{if(!t.trim()){f.append(t);return}const w=document.createElement("span");w.className="w";const i=document.createElement("span");i.textContent=t;i.style.setProperty("--i",c.n++);w.append(i);f.append(w)});k.replaceWith(f)}else split(k,c)})}
+document.querySelectorAll(".wh h2,.cs-text h2,.end h2").forEach(e=>e.setAttribute("data-split",""));
+document.querySelectorAll(".tag,.sub,.cta,.chips,.wh p,.cs-text p:last-child,.hint,.big,.soc").forEach((e,i)=>{e.setAttribute("data-reveal","");e.style.setProperty("--d",(i%3)*.12+"s")});
+document.querySelectorAll("[data-split]").forEach(e=>split(e,{n:0}));
+let rvIO;function initReveal(){rvIO=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("inview");rvIO.unobserve(e.target)}}),{threshold:.15,rootMargin:"0px 0px -8% 0px"});document.querySelectorAll("[data-split],[data-reveal]").forEach(e=>rvIO.observe(e))}
+const ld=$("ld"),wp=$("wp"),ln=$("ln");
+function start(){ld.classList.add("out");wp.classList.add("out");document.body.classList.remove("lock");setTimeout(()=>{document.body.classList.add("ready");initReveal()},350);setTimeout(()=>{ld.remove();wp.remove()},1500)}
+if(rm){ld.remove();wp.remove();document.body.classList.remove("lock");document.body.classList.add("ready");initReveal()}
+else{let n=0,loaded=document.readyState==="complete";addEventListener("load",()=>loaded=true);
+  const t=setInterval(()=>{n+=loaded?9:Math.random()*4+1;if(!loaded&&n>90)n=90;if(n>=100){n=100;clearInterval(t);setTimeout(start,250)}ln.textContent=Math.floor(n)},40)}
+// process lines
+const sts=[...document.querySelectorAll(".st")],pc=$("pc");
+const so=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const k=sts.indexOf(e.target);sts.forEach((s,i)=>{s.classList.toggle("on",i<=k);s.classList.toggle("cur",i===k)});pc.textContent="0"+(k+1)}),{rootMargin:"-42% 0px -42% 0px"});
+sts.forEach(s=>so.observe(s));
+// draggable ID badge
+const bs=$("bs"),bd=$("bd"),bin=$("bin"),l1=$("ln1"),l2=$("ln2");
+let bx=0,by=0,vx=0,vy=0,drag=false,ox=0,oy=0,mv=0,vis=false,rot=0;
+new IntersectionObserver(e=>{vis=e[0].isIntersecting;if(vis)requestAnimationFrame(tick)}).observe(bs);
+bd.addEventListener("pointerdown",e=>{drag=true;mv=0;ox=e.clientX-bx;oy=e.clientY-by;bd.setPointerCapture(e.pointerId)});
+bd.addEventListener("pointermove",e=>{if(!drag)return;const nx=Math.max(-150,Math.min(150,e.clientX-ox)),ny=Math.max(-60,Math.min(180,e.clientY-oy));vx=nx-bx;vy=ny-by;mv+=Math.abs(vx)+Math.abs(vy);bx=nx;by=ny});
+bd.addEventListener("pointerup",()=>{drag=false;if(mv<8)bd.classList.toggle("flip")});
+bd.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();bd.classList.toggle("flip")}});bd.tabIndex=0;
+function tick(){
+  if(!drag){vx+=-bx*.04;vy+=-by*.04;vx*=.93;vy*=.93;bx+=vx;by+=vy}
+  rot+=((Math.max(-40,Math.min(40,bx*.14+vx*.8)))-rot)*.2;
+  bd.style.transform=`translate(${bx}px,${by}px) rotate(${rot}deg)`;
+  const w=bs.clientWidth,ax=w/2,top=150+by,cx=w/2+bx;
+  l1.setAttribute("x1",ax);l1.setAttribute("y1",-40);l1.setAttribute("x2",cx);l1.setAttribute("y2",top+8);
+  l2.setAttribute("x1",ax);l2.setAttribute("y1",-40);l2.setAttribute("x2",cx);l2.setAttribute("y2",top+8);
+  if(vis&&(drag||Math.abs(bx)+Math.abs(by)+Math.abs(vx)+Math.abs(vy)>.05||Math.abs(rot)>.05))requestAnimationFrame(tick);else vis&&setTimeout(()=>requestAnimationFrame(tick),200);
+}
+
+// cursor trail (mouse devices only)
+if(!rm&&matchMedia("(hover: hover) and (pointer: fine)").matches){
+  const cv=document.createElement("canvas");cv.id="trail";cv.setAttribute("aria-hidden","true");document.body.appendChild(cv);
+  const cx=cv.getContext("2d");let W,H,dpr=Math.min(devicePixelRatio||1,2);
+  const fit=()=>{W=innerWidth;H=innerHeight;cv.width=W*dpr;cv.height=H*dpr;cv.style.width=W+"px";cv.style.height=H+"px";cx.setTransform(dpr,0,0,dpr,0,0)};fit();addEventListener("resize",fit);
+  const N=22,pts=Array.from({length:N},()=>({x:-100,y:-100}));let mx=-100,my=-100,on=false;
+  addEventListener("pointermove",e=>{mx=e.clientX;my=e.clientY;on=true});
+  document.addEventListener("pointerleave",()=>on=false);
+  (function loop(){
+    cx.clearRect(0,0,W,H);let px=mx,py=my;
+    pts.forEach((p,i)=>{p.x+=(px-p.x)*(.42-i*.012);p.y+=(py-p.y)*(.42-i*.012);px=p.x;py=p.y;
+      const t=1-i/N;cx.globalAlpha=on?t*.85:0;cx.fillStyle=i%5===0?"#0c0c0c":"#e10a1f";cx.beginPath();cx.arc(p.x,p.y,2+t*9,0,6.283);cx.fill()});
+    requestAnimationFrame(loop)})();
+}
