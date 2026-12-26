@@ -59,7 +59,14 @@ footer{background:var(--ink);color:#777;text-align:center;font-size:.85rem;paddi
 .portrait img{width:100%;height:100%;object-fit:cover;border-radius:inherit;display:block}
 .initials{display:none;position:absolute;inset:0;place-items:center;font:700 5rem "Space Grotesk",sans-serif;background:linear-gradient(135deg,var(--a),var(--b));-webkit-background-clip:text;background-clip:text;color:transparent}
 .portrait.noimg img{display:none}.portrait.noimg .initials{display:grid}
-@media(max-width:860px){.hero{grid-template-columns:1fr}.portrait{order:-1;justify-self:start;max-width:220px;border-radius:26px}}
+.proj{max-width:1400px;margin:0 auto;padding:0 max(20px,5vw) clamp(70px,12vw,150px)}.proj .wh h2{font-size:clamp(2.8rem,9vw,7.5rem)}
+.pcard{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(24px,4vw,56px);align-items:center;background:var(--ink);color:#fff;border-radius:26px;padding:clamp(22px,4vw,52px);text-decoration:none;transition:transform .5s var(--e),box-shadow .4s}
+.pcard:hover,.pcard:focus-visible{transform:translateY(-8px) rotate(-.4deg);box-shadow:0 0 0 3px var(--red),0 30px 50px -24px rgba(0,0,0,.6)}
+.pinfo h3{font-size:clamp(2.6rem,6.5vw,5.4rem);margin:0 0 18px}.pinfo p{color:#bdbab3;max-width:40ch;margin:0 0 26px}.pinfo .tag{margin-bottom:14px}
+.shot{border-radius:14px;overflow:hidden;background:linear-gradient(135deg,#3b2417,#9a6340);box-shadow:0 30px 60px -30px #000}.chrome{display:flex;align-items:center;gap:6px;padding:10px 14px;background:#1d1d1d}
+.chrome i{width:10px;height:10px;border-radius:50%;background:#555}.chrome i:first-child{background:#ff5f57}.chrome i:nth-child(2){background:#febc2e}.chrome i:nth-child(3){background:#28c840}.chrome span{margin-left:10px;font-size:.72rem;color:#8d8d8d;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.vp{position:relative;aspect-ratio:16/10;overflow:hidden}.vp iframe{position:absolute;left:0;top:0;width:1280px;height:800px;border:0;transform-origin:0 0;pointer-events:none;background:transparent}
+@media(max-width:860px){.pcard{grid-template-columns:1fr}.hero{grid-template-columns:1fr}.portrait{order:-1;justify-self:start;max-width:220px;border-radius:26px}}
 
 @media(max-width:860px){.hero{grid-template-columns:1fr;padding-top:100px}.arch{order:-1;justify-self:start;max-width:200px}.cardsec{grid-template-columns:1fr}.bstage{height:560px}.ctr{position:static;margin-top:30px}}
 @media(max-width:640px){.bar nav a:not(.btn){display:none}.nav{display:none}.grid{grid-template-columns:repeat(2,1fr);gap:10px}.card span{transform:none;font-size:.7rem;padding:6px 10px}.badge{top:110px}}

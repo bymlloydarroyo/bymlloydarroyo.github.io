@@ -103,3 +103,7 @@ if(!rm&&matchMedia("(hover: hover) and (pointer: fine)").matches){
       const t=1-i/N;cx.globalAlpha=on?t*.85:0;cx.fillStyle=i%5===0?"#0c0c0c":"#e10a1f";cx.beginPath();cx.arc(p.x,p.y,2+t*9,0,6.283);cx.fill()});
     requestAnimationFrame(loop)})();
 }
+
+// scale the live preview of the project site to fit its frame
+const vp=document.querySelector(".vp"),fr=vp&&vp.querySelector("iframe");
+if(fr){const fit=()=>{fr.style.transform=`scale(${vp.clientWidth/1280})`};fit();new ResizeObserver(fit).observe(vp)}
